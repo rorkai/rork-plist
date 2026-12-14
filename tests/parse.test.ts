@@ -166,6 +166,12 @@ describe("reals", () => {
     expect(parsePlist("<real>-infinity</real>")).toBe(-Infinity);
   });
 
+  test("rejects signed NaN spellings", () => {
+    expect(() => parsePlist("<real>+nan</real>")).toThrow(PlistParseError);
+    expect(() => parsePlist("<real>-nan</real>")).toThrow(PlistParseError);
+    expect(() => parsePlist("<real>+NaN</real>")).toThrow(PlistParseError);
+  });
+
   test("rejects empty or padded reals", () => {
     expect(() => parsePlist("<real/>")).toThrow(PlistParseError);
     expect(() => parsePlist("<real> 1.5 </real>")).toThrow(PlistParseError);

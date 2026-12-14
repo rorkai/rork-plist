@@ -67,7 +67,7 @@ const INTEGER_PATTERN = /^[+-]?(?:0[xX][0-9a-fA-F]+|[0-9]+)$/u;
 const REAL_PATTERN = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/u;
 
 /** The `nan`/`inf`/`infinity` spellings the reference parser accepts. */
-const REAL_SPECIAL_PATTERN = /^[+-]?(?:nan|inf|infinity)$/iu;
+const REAL_SPECIAL_PATTERN = /^(?:[+-]?(?:inf|infinity)|nan)$/iu;
 
 /** Digit alphabet of a decimal character reference (`&#10;`). */
 const DECIMAL_DIGITS_PATTERN = /^[0-9]+$/u;
