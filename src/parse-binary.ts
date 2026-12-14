@@ -630,8 +630,11 @@ class BinaryParser {
 
   /** Throws unless `[offset, offset + length)` lies within the buffer. */
   private requireBytes(offset: number, length: number): void {
-    if (offset < 0 || length < 0 || offset + length > this.byteLength) {
-      this.fail("binary property list read out of bounds", Math.max(0, Math.min(offset, this.byteLength)));
+    if (offset < 0 || length < 0 || offset + length > this.offsetTableOffset) {
+      this.fail(
+        "binary object payload extends past the object region",
+        Math.max(0, Math.min(offset, this.offsetTableOffset)),
+      );
     }
   }
 
