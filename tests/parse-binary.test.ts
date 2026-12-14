@@ -366,6 +366,17 @@ describe("malformed binary input", () => {
     expect(() => parseBinaryPlist(nonAscii)).toThrow(/non-ASCII/u);
   });
 
+  test("rejects object payloads that extend past the object region", () => {
+    for (const object of [
+      [0x14, 1, 2], // 8-byte integer, two payload bytes
+      [0x22, 0, 0], // 4-byte real, two payload bytes
+      [0x33, 1], // 8-byte date, one payload byte
+      [0x83, 1, 2], // 4-byte UID, two payload bytes
+    ]) {
+      expect(() => parseBinaryPlist(singleObjectBinaryPlist(object))).toThrow(/object region/u);
+    }
+  });
+
   test("reports the byte offset in the error position", () => {
     try {
       parseBinaryPlist(new Uint8Array([0x62, 0x70, 0x6c, 0x69, 0x73, 0x74, 0x30, 0x30]));
