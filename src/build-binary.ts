@@ -299,9 +299,6 @@ class BinaryBuilder {
       }
       return this.internInteger(this.checkedBigInt(BigInt(value), path));
     }
-    if (!Number.isFinite(value)) {
-      throw new PlistBuildError(`${value} cannot be written to a property list`, path);
-    }
     const existing = this.realIndex.get(value);
     if (existing !== undefined) {
       return existing;

@@ -182,7 +182,9 @@ class Builder {
       return;
     }
     if (!Number.isFinite(value)) {
-      throw new PlistBuildError(`${value} cannot be written to a property list`, path);
+      const text = Number.isNaN(value) ? "nan" : value > 0 ? "+infinity" : "-infinity";
+      this.appendLine(depth, `<real>${text}</real>`);
+      return;
     }
     this.appendLine(depth, `<real>${value}</real>`);
   }

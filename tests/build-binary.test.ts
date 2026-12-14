@@ -48,7 +48,9 @@ test("preserves sub-second date precision, which XML would truncate", () => {
 
 test("round-trips a scalar root", () => {
   expect(parseBinaryPlist(buildBinaryPlist("just a string"))).toBe("just a string");
-  expect(parseBinaryPlist(buildBinaryPlist(42))).toBe(42);
+  for (const value of [42, NaN, Infinity, -Infinity]) {
+    expect(parseBinaryPlist(buildBinaryPlist(value))).toBe(value);
+  }
 });
 
 test("starts with the bplist00 magic", () => {
@@ -142,8 +144,6 @@ describe("value-model parity with the XML builder", () => {
     ["undefined at the root", undefined, "$"],
     ["null in an array", [null], "$[0]"],
     ["undefined in an array", [undefined], "$[0]"],
-    ["NaN", NaN, "$"],
-    ["Infinity", Infinity, "$"],
     ["out-of-range bigint", 2n ** 64n, "$"],
     // Integer-valued doubles beyond the 64-bit window — both builders must
     // reject rather than truncate (binary) or emit unparsable text (XML).
