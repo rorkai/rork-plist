@@ -116,9 +116,10 @@ describe("numbers", () => {
     expect(() => buildPlist(-1e19)).toThrow(PlistBuildError);
   });
 
-  test("rejects NaN and infinities", () => {
-    expect(() => buildPlist(NaN)).toThrow(PlistBuildError);
-    expect(() => buildPlist(Infinity)).toThrow(PlistBuildError);
+  test("writes non-finite reals with the reference spellings", () => {
+    expect(buildPlist(NaN, { indent: false })).toContain("<real>nan</real>");
+    expect(buildPlist(Infinity, { indent: false })).toContain("<real>+infinity</real>");
+    expect(buildPlist(-Infinity, { indent: false })).toContain("<real>-infinity</real>");
   });
 });
 
